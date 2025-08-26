@@ -1,0 +1,670 @@
+// App.scss
+
+// Variables
+$primary-color: #3498db;
+$secondary-color: #2ecc71;
+$background-light: #f8f9fa;
+$background-dark: #2c3e50;
+$text-light: #333;
+$text-dark: #ecf0f1;
+$card-light: #ffffff;
+$card-dark: #34495e;
+$shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+$border-radius: 16px;
+$transition: all 0.3s ease;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin card-style {
+  border-radius: $border-radius;
+  box-shadow: $shadow;
+  padding: 20px;
+  transition: $transition;
+}
+
+// Base styles
+.App {
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  // Light theme
+  &.light-theme {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: $text-light;
+  }
+
+  // Dark theme
+  &.dark-theme {
+    background: linear-gradient(135deg, #2c3e50 0%, #1a2530 100%);
+    color: $text-dark;
+  }
+}
+
+// App Header
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  
+  .dark-theme & {
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, $primary-color, $secondary-color);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+// Theme Switch
+.theme-controls {
+  display: flex;
+  align-items: center;
+}
+
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 30px;
+}
+
+.theme-checkbox {
+  opacity: 0;
+  width: 0;
+  height: 0;
+
+  &:checked + .theme-slider {
+    background: linear-gradient(90deg, $primary-color, $secondary-color);
+    
+    &::before {
+      transform: translateX(30px);
+    }
+    
+    .theme-icon.light {
+      opacity: 0;
+    }
+    
+    .theme-icon.dark {
+      opacity: 1;
+    }
+  }
+}
+
+.theme-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #ccc, #999);
+  transition: $transition;
+  border-radius: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+
+  &::before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: $transition;
+    border-radius: 50%;
+    z-index: 2;
+  }
+}
+
+.theme-icon {
+  font-size: 14px;
+  transition: $transition;
+  z-index: 1;
+  
+  &.light {
+    color: #f39c12;
+    opacity: 1;
+  }
+  
+  &.dark {
+    color: #f1c40f;
+    opacity: 0;
+  }
+}
+
+// App Content
+.app-content {
+  padding: 30px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+// Forecast Sections
+.forecast-section {
+  margin: 30px 0;
+  
+  h2 {
+    margin: 0 0 20px 0;
+    font-size: 1.8rem;
+    color: $primary-color;
+    padding-left: 10px;
+    border-left: 4px solid $primary-color;
+    
+    .dark-theme & {
+      color: $secondary-color;
+      border-left-color: $secondary-color;
+    }
+  }
+}
+
+.forecast-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 15px 10px 25px 10px;
+  scroll-behavior: smooth;
+  
+  // Custom scrollbar styling
+  &::-webkit-scrollbar {
+    height: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+    
+    .dark-theme & {
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: $primary-color;
+    border-radius: 10px;
+    
+    .dark-theme & {
+      background: $secondary-color;
+    }
+  }
+  
+  &::-webkit-scrollbar-thumb:hover {
+    background: darken($primary-color, 10%);
+    
+    .dark-theme & {
+      background: darken($secondary-color, 10%);
+    }
+  }
+  
+  // Hide scrollbar by default, show on container hover
+  -ms-overflow-style: none;  // IE and Edge
+  scrollbar-width: none;  // Firefox
+  
+  &::-webkit-scrollbar {
+    display: none;  // Chrome, Safari and Opera
+  }
+  
+  &:hover {
+    -ms-overflow-style: auto;
+    scrollbar-width: thin;
+    
+    &::-webkit-scrollbar {
+      display: block;
+    }
+  }
+}
+
+// Forecast Cards
+.forecast-card {
+  @include card-style;
+  background: $card-light;
+  min-width: 150px;
+  text-align: center;
+  flex-shrink: 0;
+  transition: $transition;
+  position: relative;
+  overflow: hidden;
+  
+  .dark-theme & {
+    background: $card-dark;
+    color: $text-dark;
+  }
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  }
+  
+  // Add a subtle gradient overlay for visual appeal
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, $primary-color, $secondary-color);
+    opacity: 0.8;
+  }
+}
+
+// Hourly forecast specific styles
+.hourly-forecast {
+  .forecast-card {
+    min-width: 120px;
+    
+    .forecast-time {
+      font-weight: 600;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+      color: $primary-color;
+      
+      .dark-theme & {
+        color: $secondary-color;
+      }
+    }
+    
+    .forecast-icon {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 15px auto;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    }
+    
+    .forecast-temp {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 0;
+      color: $text-light;
+      
+      .dark-theme & {
+        color: $text-dark;
+      }
+    }
+  }
+}
+
+// Daily forecast specific styles
+.daily-forecast {
+  .forecast-card {
+    min-width: 170px;
+    
+    .forecast-date {
+      font-weight: 600;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+      color: $primary-color;
+      
+      .dark-theme & {
+        color: $secondary-color;
+      }
+    }
+    
+    .forecast-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 15px auto;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    }
+    
+    .forecast-temps {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    
+    .max-temp {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: $text-light;
+      
+      .dark-theme & {
+        color: $text-dark;
+      }
+    }
+    
+    .min-temp {
+      font-size: 1.2rem;
+      font-weight: 600;
+      opacity: 0.7;
+      align-self: flex-end;
+    }
+    
+    .forecast-condition {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  }
+}
+
+// Current Weather Card
+.current-weather {
+  @include card-style;
+  background: $card-light;
+  margin-bottom: 30px;
+  position: relative;
+  overflow: hidden;
+  
+  .dark-theme & {
+    background: $card-dark;
+    color: $text-dark;
+  }
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, $primary-color, $secondary-color);
+  }
+}
+
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: $primary-color;
+    
+    .dark-theme & {
+      color: $secondary-color;
+    }
+  }
+  
+  .location {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+}
+
+.weather-content {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.weather-icon {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+}
+
+.weather-details {
+  flex: 1;
+}
+
+.temperature {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  color: $primary-color;
+  
+  .dark-theme & {
+    color: $secondary-color;
+  }
+}
+
+.conditions {
+  font-size: 1.2rem;
+  margin: 0 0 20px 0;
+  opacity: 0.9;
+}
+
+.weather-stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  
+  @media (max-width: 480px) {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  background: rgba($primary-color, 0.1);
+  border-radius: 10px;
+  
+  .dark-theme & {
+    background: rgba($secondary-color, 0.1);
+  }
+  
+  .stat-icon {
+    width: 24px;
+    height: 24px;
+  }
+  
+  span {
+    font-weight: 600;
+  }
+}
+
+// Loading and Error States
+.weather-loading, .weather-error {
+  @include flex-center;
+  flex-direction: column;
+  padding: 60px 40px;
+  text-align: center;
+  @include card-style;
+  background: $card-light;
+  margin: 30px 0;
+  
+  .dark-theme & {
+    background: $card-dark;
+    color: $text-dark;
+  }
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid $primary-color;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+  
+  .dark-theme & {
+    border: 4px solid #2c3e50;
+    border-top: 4px solid $secondary-color;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.weather-error {
+  i {
+    font-size: 3rem;
+    color: #e74c3c;
+    margin-bottom: 20px;
+  }
+  
+  h3 {
+    margin: 0 0 15px 0;
+    color: #e74c3c;
+  }
+  
+  p {
+    margin: 0 0 25px 0;
+    opacity: 0.8;
+  }
+  
+  button {
+    padding: 12px 24px;
+    background: linear-gradient(90deg, $primary-color, $secondary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: $transition;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba($primary-color, 0.3);
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .app-header {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    
+    h1 {
+      font-size: 1.8rem;
+    }
+  }
+  
+  .app-content {
+    padding: 20px;
+  }
+  
+  .theme-switch {
+    width: 50px;
+    height: 25px;
+    
+    .theme-checkbox:checked + .theme-slider::before {
+      transform: translateX(25px);
+    }
+    
+    .theme-slider::before {
+      height: 18px;
+      width: 18px;
+    }
+    
+    .theme-icon {
+      font-size: 12px;
+    }
+  }
+  
+  .forecast-container {
+    gap: 15px;
+    padding: 10px 5px 20px 5px;
+  }
+  
+  .hourly-forecast .forecast-card {
+    min-width: 100px;
+  }
+  
+  .daily-forecast .forecast-card {
+    min-width: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    h1 {
+      font-size: 1.5rem;
+    }
+  }
+  
+  .weather-loading, .weather-error {
+    padding: 40px 20px;
+  }
+  
+  .forecast-section h2 {
+    font-size: 1.5rem;
+  }
+}
+
+// Animation classes
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in {
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+// Scroll hint animation for forecast containers
+.forecast-container {
+  position: relative;
+  
+  &::after {
+    content: '→';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    color: $primary-color;
+    opacity: 0.7;
+    animation: bounceRight 2s infinite;
+    
+    .dark-theme & {
+      color: $secondary-color;
+    }
+    
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+}
+
+@keyframes bounceRight {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(-50%) translateX(0);
+  }
+  40% {
+    transform: translateY(-50%) translateX(-5px);
+  }
+  60% {
+    transform: translateY(-50%) translateX(-3px);
+  }
+}

@@ -1,0 +1,143 @@
+.location-search {
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+
+  &.dark {
+    background-color: #1e1e1e;
+    color: #ffffff;
+  }
+
+  &.light {
+    background-color: #ffffff;
+    color: #333333;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .search-form {
+    margin-bottom: 1rem;
+  }
+
+  .search-input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+
+    .dark & {
+      background-color: #2d2d2d;
+      border-color: #444;
+      color: #fff;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #4d90fe;
+      box-shadow: 0 0 0 2px rgba(77, 144, 254, 0.2);
+    }
+  }
+
+  .search-button {
+    position: absolute;
+    right: 0.5rem;
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: all 0.2s ease;
+
+    .dark & {
+      color: #aaa;
+    }
+
+    &:hover {
+      color: #4d90fe;
+      transform: scale(1.1);
+    }
+  }
+
+  .suggestions-dropdown {
+    position: absolute;
+    width: calc(100% - 3rem);
+    max-height: 200px;
+    overflow-y: auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+    margin-top: 0.5rem;
+
+    .dark & {
+      background-color: #2d2d2d;
+      border: 1px solid #444;
+    }
+  }
+
+  .suggestion-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #f0f0f0;
+    }
+
+    .dark &:hover {
+      background-color: #3d3d3d;
+    }
+  }
+
+  .popular-locations {
+    margin-top: 1.5rem;
+
+    p {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: #666;
+
+      .dark & {
+        color: #aaa;
+      }
+    }
+  }
+
+  .popular-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .location-tag {
+    padding: 0.5rem 0.75rem;
+    background-color: #f0f0f0;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    .dark & {
+      background-color: #333;
+      color: #ddd;
+    }
+
+    &:hover {
+      background-color: #e0e0e0;
+      transform: translateY(-1px);
+
+      .dark & {
+        background-color: #444;
+      }
+    }
+  }
+}

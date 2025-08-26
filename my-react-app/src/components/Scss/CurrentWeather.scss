@@ -1,0 +1,53 @@
+.weather-card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+
+  .weather-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    
+    .location {
+      color: #666;
+    }
+  }
+
+  .weather-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    .weather-icon {
+      width: 100px;
+      height: 100px;
+    }
+
+    .weather-details {
+      .temperature {
+        font-size: 3rem;
+        font-weight: bold;
+        margin: 0;
+      }
+
+      .weather-stats {
+        display: flex;
+        gap: 15px;
+        margin-top: 10px;
+
+        .stat {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          
+          img {
+            width: 20px;
+            height: 20px;
+          }
+        }
+      }
+    }
+  }
+}

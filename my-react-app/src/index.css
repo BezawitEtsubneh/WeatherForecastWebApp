@@ -1,0 +1,10 @@
+:root{
+  --background_color:white;
+  --body_color:black;
+  --link_color:navy;
+}
+[dark-theme='dark']{
+  --background_color:rgb(105, 100, 100);
+  --body_color:white;
+  --link_color:cyan;
+}

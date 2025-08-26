@@ -1,0 +1,20 @@
+
+.place-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; // Adds some space between icon and text
+  
+  i {
+    font-size: 1.2rem; // Adjust icon size as needed
+    color: #333; // Or any color you prefer
+  }
+  
+  p {
+    margin: 0; // Removes default paragraph margin
+    font-size: 1rem; // Adjust text size as needed
+    
+    b {
+      font-weight: 600; // Makes "London" bold
+    }
+  }
+}
